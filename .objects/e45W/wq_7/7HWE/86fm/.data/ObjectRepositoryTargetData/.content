@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="TUrWPmr1qEyBvOZ55hTreg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="127.0.0.1" DesignTimeRectangle="1095, 463, 167, 50" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='searchButton' tag='BUTTON' /&gt;" Guid="8f241fb6-4533-405b-8f30-ebef0e15720c" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Energy Account Management System' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="0b11f8fd27d2f44b0663f088e40dcf9e.jpg" xmlns="">0ujvcWL_DZ06_vk3PRMLZkw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

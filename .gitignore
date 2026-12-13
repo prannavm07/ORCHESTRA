@@ -31,3 +31,9 @@ credentials.json
 
 # Generated deployment packages
 *.nupkg
+
+# Unreviewed local storage
+.storage/
+
+# Preserve empty output directory
+!Output/.gitkeep

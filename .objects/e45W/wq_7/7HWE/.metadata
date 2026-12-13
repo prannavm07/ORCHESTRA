@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Energy Account Management System",
+  "Type": "Screen",
+  "Id": "7HWEdjyFh0WYl3LLS3MKzQ",
+  "Reference": "aG44tv4n60-zgsB3d-uviw/7HWEdjyFh0WYl3LLS3MKzQ",
+  "ParentRef": "aG44tv4n60-zgsB3d-uviw/wq_7LCtWmE2evjLKSBQFxg",
+  "Created": "2026-12-12T20:45:45.2698209Z",
+  "Updated": "2026-12-12T20:45:45.2698209Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

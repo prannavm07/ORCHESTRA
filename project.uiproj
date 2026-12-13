@@ -1,0 +1,6 @@
+{
+  "Name": "Orchestra",
+  "ProjectType": "Process",
+  "Description": "Automated energy billing exception investigation and operational reporting",
+  "MainFile": "Main.xaml"
+}

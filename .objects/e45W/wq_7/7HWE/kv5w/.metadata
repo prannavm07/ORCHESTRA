@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Account Number",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "kv5wJL20mUKiaeA1J766fQ",
+  "Reference": "aG44tv4n60-zgsB3d-uviw/kv5wJL20mUKiaeA1J766fQ",
+  "ParentRef": "aG44tv4n60-zgsB3d-uviw/7HWEdjyFh0WYl3LLS3MKzQ",
+  "Created": "2026-12-12T20:48:52.2290577Z",
+  "Updated": "2026-12-12T20:48:52.2290577Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

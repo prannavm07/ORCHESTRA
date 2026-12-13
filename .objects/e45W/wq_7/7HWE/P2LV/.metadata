@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Get Returned Account ID",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "P2LVNbAAl0274fU_8KDQYQ",
+  "Reference": "aG44tv4n60-zgsB3d-uviw/P2LVNbAAl0274fU_8KDQYQ",
+  "ParentRef": "aG44tv4n60-zgsB3d-uviw/7HWEdjyFh0WYl3LLS3MKzQ",
+  "Created": "2026-12-12T20:55:33.536812Z",
+  "Updated": "2026-12-12T20:55:33.536812Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

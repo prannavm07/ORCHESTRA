@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Get Meter Reading Status",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "HQ_N4987ck-Djq66ONNqrw",
+  "Reference": "aG44tv4n60-zgsB3d-uviw/HQ_N4987ck-Djq66ONNqrw",
+  "ParentRef": "aG44tv4n60-zgsB3d-uviw/7HWEdjyFh0WYl3LLS3MKzQ",
+  "Created": "2026-12-12T20:55:43.3268004Z",
+  "Updated": "2026-12-12T20:55:43.3268004Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

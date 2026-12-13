@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome Energy Account Management System",
+  "Type": "App",
+  "Id": "e45W9vof20KxPecYSiCRwA",
+  "Reference": "aG44tv4n60-zgsB3d-uviw/e45W9vof20KxPecYSiCRwA",
+  "Created": "2026-12-12T20:45:45.195005Z",
+  "Updated": "2026-12-12T20:45:45.195005Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
