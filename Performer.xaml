@@ -1,0 +1,164 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Performer" VisualBasic.Settings="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Platform</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Performer"><Sequence.Variables><Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="config" /><Variable x:TypeArguments="x:String" Name="queueName" /><Variable x:TypeArguments="x:String" Name="runtimeRoot" /><Variable x:TypeArguments="ui:QueueItem" Name="transactionItem" /><Variable x:TypeArguments="x:String" Name="accountID" /><Variable x:TypeArguments="x:String" Name="batchID" /><Variable x:TypeArguments="x:String" Name="transactionReference" /><Variable x:TypeArguments="x:String" Name="transactionStatus" /><Variable x:TypeArguments="x:String" Name="errorMessage" /><Variable x:TypeArguments="x:String" Name="lookupStatus" /><Variable x:TypeArguments="x:String" Name="returnedAccountID" /><Variable x:TypeArguments="x:String" Name="meterReadingStatus" /><Variable x:TypeArguments="x:String" Name="investigationResult" /><Variable x:TypeArguments="x:String" Name="investigationPriority" /><Variable x:TypeArguments="x:String" Name="daysText" /><Variable x:TypeArguments="x:Int32" Name="daysUnbilled" /><Variable x:TypeArguments="x:Boolean" Name="hasMeterReading" /><Variable x:TypeArguments="x:Int32" Name="highPriorityDays" /><Variable x:TypeArguments="x:Int32" Name="processedCount" Default="[0]" /><Variable x:TypeArguments="x:Int32" Name="successfulCount" Default="[0]" /><Variable x:TypeArguments="x:Int32" Name="businessExceptionCount" Default="[0]" /><Variable x:TypeArguments="x:Int32" Name="applicationExceptionCount" Default="[0]" /><Variable x:TypeArguments="x:Int32" Name="consecutiveFailures" Default="[0]" /><Variable x:TypeArguments="sd:DataTable" Name="dtResults" /><Variable x:TypeArguments="x:String" Name="outputFolder" /><Variable x:TypeArguments="x:String" Name="outputPath" /></Sequence.Variables><ui:InvokeWorkflowFile ContinueOnError="False" DisplayName="Invoke LoadQueueConfig.xaml" UnSafe="False" WorkflowFileName="LoadQueueConfig.xaml"><ui:InvokeWorkflowFile.Arguments><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+<Assign DisplayName="Assign queueName"><Assign.To><OutArgument x:TypeArguments="x:String">[queueName]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[config(&quot;QueueName&quot;)]</InArgument></Assign.Value></Assign>
+<If Condition="[Not Boolean.Parse(config(&quot;EnableProcessing&quot;))]"><If.Then><Sequence DisplayName="Then"><ui:LogMessage DisplayName="Log operational event" Level="Warn" Message="[&quot;PERFORMER SKIPPED | Processing disabled&quot;]" /></Sequence></If.Then><If.Else><Sequence DisplayName="Else"><Assign DisplayName="Assign runtimeRoot"><Assign.To><OutArgument x:TypeArguments="x:String">[runtimeRoot]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), &quot;ORCHESTRA-Runtime&quot;)]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign outputFolder"><Assign.To><OutArgument x:TypeArguments="x:String">[outputFolder]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.GetFullPath(System.IO.Path.Combine(runtimeRoot, config(&quot;OutputFolder&quot;)))]</InArgument></Assign.Value></Assign>
+<If Condition="[Not System.IO.Directory.Exists(outputFolder)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.IO.DirectoryNotFoundException(&quot;Runtime Output folder missing.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign highPriorityDays"><Assign.To><OutArgument x:TypeArguments="x:Int32">[highPriorityDays]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(config(&quot;HighPriorityDays&quot;))]</InArgument></Assign.Value></Assign>
+<ui:BuildDataTable DataTable="[dtResults]" DisplayName="Build Investigation Results Table" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;AccountID&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;DaysUnbilled&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;HasMeterReading_x0020_&quot; msdata:Caption=&quot;&quot; type=&quot;xs:boolean&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Investigation_x0020_Result&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Priority&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;InvestigatedAtUTC&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;TransactionStatus&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;ErrorMessage&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;xs:element name=&quot;QueueReference&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;BatchID&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+<ui:GetQueueItem ContinueOnError="False" DisplayName="Get Transaction Item" QueueType="[queueName]" TransactionItem="[transactionItem]" />
+<While DisplayName="Process available queue transactions" Condition="[transactionItem IsNot Nothing]"><Sequence DisplayName="Process item"><Assign DisplayName="Assign accountID"><Assign.To><OutArgument x:TypeArguments="x:String">[accountID]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign batchID"><Assign.To><OutArgument x:TypeArguments="x:String">[batchID]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign transactionReference"><Assign.To><OutArgument x:TypeArguments="x:String">[transactionReference]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign transactionStatus"><Assign.To><OutArgument x:TypeArguments="x:String">[transactionStatus]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign errorMessage"><Assign.To><OutArgument x:TypeArguments="x:String">[errorMessage]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign lookupStatus"><Assign.To><OutArgument x:TypeArguments="x:String">[lookupStatus]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign returnedAccountID"><Assign.To><OutArgument x:TypeArguments="x:String">[returnedAccountID]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign meterReadingStatus"><Assign.To><OutArgument x:TypeArguments="x:String">[meterReadingStatus]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationResult"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationResult]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Not Assessed&quot;]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationPriority"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationPriority]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Not Assessed&quot;]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign daysUnbilled"><Assign.To><OutArgument x:TypeArguments="x:Int32">[daysUnbilled]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[0]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign hasMeterReading"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[hasMeterReading]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[False]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign transactionReference"><Assign.To><OutArgument x:TypeArguments="x:String">[transactionReference]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[transactionItem.Reference]</InArgument></Assign.Value></Assign>
+<TryCatch DisplayName="Process Queue Transaction Safely"><TryCatch.Try><Sequence DisplayName="Investigate transaction"><If Condition="[transactionItem.SpecificContent Is Nothing OrElse Not transactionItem.SpecificContent.ContainsKey(&quot;AccountID&quot;) OrElse Not transactionItem.SpecificContent.ContainsKey(&quot;DaysUnbilled&quot;) OrElse Not transactionItem.SpecificContent.ContainsKey(&quot;BatchID&quot;)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Missing required queue fields.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign accountID"><Assign.To><OutArgument x:TypeArguments="x:String">[accountID]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Convert.ToString(transactionItem.SpecificContent(&quot;AccountID&quot;)).Trim().ToUpperInvariant()]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign batchID"><Assign.To><OutArgument x:TypeArguments="x:String">[batchID]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Convert.ToString(transactionItem.SpecificContent(&quot;BatchID&quot;)).Trim()]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign daysText"><Assign.To><OutArgument x:TypeArguments="x:String">[daysText]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[Convert.ToString(transactionItem.SpecificContent(&quot;DaysUnbilled&quot;))]</InArgument></Assign.Value></Assign>
+<If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(daysText, &quot;^[0-9]{1,9}$&quot;)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Invalid DaysUnbilled.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign daysUnbilled"><Assign.To><OutArgument x:TypeArguments="x:Int32">[daysUnbilled]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(daysText)]</InArgument></Assign.Value></Assign>
+<If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(accountID, &quot;^DEMO[0-9]{3}$&quot;) OrElse String.IsNullOrWhiteSpace(batchID) OrElse Not String.Equals(transactionReference, batchID &amp; &quot;-&quot; &amp; accountID, StringComparison.Ordinal)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Invalid synthetic account or reference.&quot;)]" /></Sequence></If.Then></If>
+<ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;QUEUE TRANSACTION STARTED | Reference: &quot; &amp; transactionReference]" />
+<ui:InvokeWorkflowFile ContinueOnError="False" DisplayName="Invoke ProcessAccount.xaml" UnSafe="False" WorkflowFileName="ProcessAccount.xaml"><ui:InvokeWorkflowFile.Arguments><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Config">[config]</InArgument><InArgument x:TypeArguments="x:String" x:Key="in_AccountID">[accountID]</InArgument><OutArgument x:TypeArguments="x:String" x:Key="out_MeterReadingStatus">[meterReadingStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_ReturnedAccountID">[returnedAccountID]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_LookupStatus">[lookupStatus]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_ErrorMessage">[errorMessage]</OutArgument><OutArgument x:TypeArguments="x:String" x:Key="out_TransactionStatus">[transactionStatus]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+<If Condition="[Not New String() {&quot;SUCCESSFUL&quot;, &quot;BUSINESS_EXCEPTION&quot;, &quot;APPLICATION_EXCEPTION&quot;}.Contains(transactionStatus)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;Unexpected ProcessAccount status.&quot;)]" /></Sequence></If.Then></If>
+<If Condition="[transactionStatus = &quot;SUCCESSFUL&quot;]"><If.Then><Sequence DisplayName="Then"><If Condition="[Not String.Equals(returnedAccountID, accountID, StringComparison.OrdinalIgnoreCase) OrElse lookupStatus.Trim().ToUpperInvariant() &lt;&gt; &quot;FOUND&quot; OrElse Not New String() {&quot;AVAILABLE&quot;, &quot;MISSING&quot;}.Contains(meterReadingStatus.Trim().ToUpperInvariant())]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;Invalid successful portal response.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign hasMeterReading"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[hasMeterReading]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[String.Equals(meterReadingStatus.Trim(), &quot;AVAILABLE&quot;, StringComparison.OrdinalIgnoreCase)]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationResult"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationResult]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(hasMeterReading, &quot;Meter Reading Available&quot;, &quot;Missing Meter Reading&quot;)]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationPriority"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationPriority]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(hasMeterReading, &quot;Further Checks&quot;, If(daysUnbilled &gt;= highPriorityDays, &quot;High&quot;, &quot;Medium&quot;))]</InArgument></Assign.Value></Assign></Sequence></If.Then></If></Sequence></TryCatch.Try><TryCatch.Catches><Catch x:TypeArguments="s:Exception"><ActivityAction x:TypeArguments="s:Exception"><ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="exception" /></ActivityAction.Argument><Sequence DisplayName="Classify exception"><Assign DisplayName="Assign errorMessage"><Assign.To><OutArgument x:TypeArguments="x:String">[errorMessage]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[exception.Message]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign transactionStatus"><Assign.To><OutArgument x:TypeArguments="x:String">[transactionStatus]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(TypeOf exception Is UiPath.Core.BusinessRuleException, &quot;BUSINESS_EXCEPTION&quot;, &quot;APPLICATION_EXCEPTION&quot;)]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationResult"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationResult]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Not Assessed&quot;]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign investigationPriority"><Assign.To><OutArgument x:TypeArguments="x:String">[investigationPriority]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[&quot;Not Assessed&quot;]</InArgument></Assign.Value></Assign></Sequence></ActivityAction></Catch></TryCatch.Catches></TryCatch>
+<If Condition="[transactionStatus = &quot;SUCCESSFUL&quot;]"><If.Then><Sequence DisplayName="Then"><ui:SetTransactionStatus ContinueOnError="False" DisplayName="Mark Successful" Status="Successful" ErrorType="Application" TransactionItem="[transactionItem]"><ui:SetTransactionStatus.Output><InArgument x:TypeArguments="x:String" x:Key="AccountID">[accountID]</InArgument><InArgument x:TypeArguments="x:String" x:Key="BatchID">[batchID]</InArgument><InArgument x:TypeArguments="x:Boolean" x:Key="HasMeterReading">[hasMeterReading]</InArgument><InArgument x:TypeArguments="x:String" x:Key="MeterReadingStatus">[meterReadingStatus]</InArgument><InArgument x:TypeArguments="x:String" x:Key="InvestigationResult">[investigationResult]</InArgument><InArgument x:TypeArguments="x:String" x:Key="Priority">[investigationPriority]</InArgument><InArgument x:TypeArguments="x:String" x:Key="InvestigatedAtUTC">[DateTime.UtcNow.ToString(&quot;o&quot;)]</InArgument></ui:SetTransactionStatus.Output></ui:SetTransactionStatus>
+<Assign DisplayName="Assign successfulCount"><Assign.To><OutArgument x:TypeArguments="x:Int32">[successfulCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[successfulCount + 1]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign consecutiveFailures"><Assign.To><OutArgument x:TypeArguments="x:Int32">[consecutiveFailures]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[0]</InArgument></Assign.Value></Assign></Sequence></If.Then><If.Else><Sequence DisplayName="Else"><If Condition="[transactionStatus = &quot;BUSINESS_EXCEPTION&quot;]"><If.Then><Sequence DisplayName="Then"><ui:SetTransactionStatus ContinueOnError="False" DisplayName="Mark Business Failure" Status="Failed" ErrorType="Business" Reason="[If(String.IsNullOrWhiteSpace(errorMessage), transactionStatus, If(errorMessage.Length &gt; 240, errorMessage.Substring(0,240), errorMessage))]" TransactionItem="[transactionItem]" />
+<Assign DisplayName="Assign businessExceptionCount"><Assign.To><OutArgument x:TypeArguments="x:Int32">[businessExceptionCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[businessExceptionCount + 1]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign consecutiveFailures"><Assign.To><OutArgument x:TypeArguments="x:Int32">[consecutiveFailures]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[0]</InArgument></Assign.Value></Assign></Sequence></If.Then><If.Else><Sequence DisplayName="Else"><ui:SetTransactionStatus ContinueOnError="False" DisplayName="Mark Application Failure" Status="Failed" ErrorType="Application" Reason="[If(String.IsNullOrWhiteSpace(errorMessage), transactionStatus, If(errorMessage.Length &gt; 240, errorMessage.Substring(0,240), errorMessage))]" TransactionItem="[transactionItem]" />
+<Assign DisplayName="Assign applicationExceptionCount"><Assign.To><OutArgument x:TypeArguments="x:Int32">[applicationExceptionCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[applicationExceptionCount + 1]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign consecutiveFailures"><Assign.To><OutArgument x:TypeArguments="x:Int32">[consecutiveFailures]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[consecutiveFailures + 1]</InArgument></Assign.Value></Assign></Sequence></If.Else></If></Sequence></If.Else></If>
+<Assign DisplayName="Assign processedCount"><Assign.To><OutArgument x:TypeArguments="x:Int32">[processedCount]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Int32">[processedCount + 1]</InArgument></Assign.Value></Assign>
+<ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {accountID, daysUnbilled, If(transactionStatus = &quot;SUCCESSFUL&quot;, CObj(hasMeterReading), CObj(System.DBNull.Value)), investigationResult, investigationPriority, DateTime.UtcNow.ToString(&quot;o&quot;), transactionStatus, errorMessage, transactionReference, batchID}]" DataTable="[dtResults]" DisplayName="Record completed item" />
+<ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;QUEUE TRANSACTION COMPLETED | Reference: &quot; &amp; transactionReference &amp; &quot; | Status: &quot; &amp; transactionStatus &amp; &quot; | Priority: &quot; &amp; investigationPriority &amp; &quot; | Error: &quot; &amp; errorMessage]" />
+<Assign DisplayName="Assign transactionItem"><Assign.To><OutArgument x:TypeArguments="ui:QueueItem">[transactionItem]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="ui:QueueItem">[Nothing]</InArgument></Assign.Value></Assign>
+<If Condition="[processedCount &lt; 100 AndAlso consecutiveFailures &lt; 3]"><If.Then><Sequence DisplayName="Then"><ui:GetQueueItem ContinueOnError="False" DisplayName="Get Transaction Item" QueueType="[queueName]" TransactionItem="[transactionItem]" /></Sequence></If.Then></If></Sequence></While>
+<If Condition="[processedCount &gt; 0]"><If.Then><Sequence DisplayName="Then"><Assign DisplayName="Assign outputPath"><Assign.To><OutArgument x:TypeArguments="x:String">[outputPath]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(outputFolder, &quot;Queue_Investigation_&quot; &amp; DateTime.UtcNow.ToString(&quot;yyyyMMdd_HHmmss_fff&quot;) &amp; &quot;_&quot; &amp; Guid.NewGuid().ToString(&quot;N&quot;) &amp; &quot;.xlsx&quot;)]</InArgument></Assign.Value></Assign>
+<ui:WriteRange AddHeaders="True" DataTable="[dtResults]" DisplayName="Export queue run report" SheetName="InvestigationResults" StartingCell="A1" WorkbookPath="[outputPath]" />
+<ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;QUEUE REPORT | &quot; &amp; outputPath]" /></Sequence></If.Then></If>
+<ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;PERFORMER COMPLETED | Total processed: &quot; &amp; processedCount.ToString &amp; &quot; | Successful: &quot; &amp; successfulCount.ToString &amp; &quot; | Business exceptions: &quot; &amp; businessExceptionCount.ToString &amp; &quot; | Application exceptions: &quot; &amp; applicationExceptionCount.ToString]" />
+<If Condition="[consecutiveFailures &gt;= 3]"><If.Then><Sequence DisplayName="Then"><ui:LogMessage DisplayName="Log operational event" Level="Error" Message="[&quot;CIRCUIT BREAKER | Three consecutive application failures; remaining items not claimed.&quot;]" />
+<Throw Exception="[New System.InvalidOperationException(&quot;Performer halted after three consecutive application failures.&quot;)]" /></Sequence></If.Then></If>
+<If Condition="[processedCount &gt;= 100]"><If.Then><Sequence DisplayName="Then"><ui:LogMessage DisplayName="Log operational event" Level="Warn" Message="[&quot;PERFORMER LIMIT | 100 items reached; remaining items not claimed.&quot;]" /></Sequence></If.Then></If></Sequence></If.Else></If></Sequence>
+</Activity>

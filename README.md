@@ -290,3 +290,15 @@ organisation's production systems.
 
 
 
+
+
+## Queue-based release candidate
+
+Dispatcher.xaml validates an entire synthetic batch before submitting unique references. Performer.xaml retrieves transactions, reuses ProcessAccount.xaml, records successful output or classified failures in Orchestrator, and exports a per-run report. LoadQueueConfig.xaml supports optional cloud assets while retaining workbook configuration. The original Main.xaml remains available. A 100-item run cap and three-consecutive-application-failure circuit breaker bound processing. Queue status is authoritative.
+
+**Validation status:** source candidate, not yet compiled or executed in Windows Studio; cloud assets, triggers and unattended deployment require local setup and acceptance tests. The local Dispatcher built during training was not present in the remote baseline; this branch provides its replacement.
+
+- [Deployment and asset configuration](docs/DEPLOYMENT.md)
+- [Operational runbook](docs/RUNBOOK.md)
+- [Acceptance tests](docs/TESTING.md)
+- [Portfolio demonstration](docs/DEMO.md)
