@@ -103,13 +103,13 @@
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1321.2,7142.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1321.2,7316.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Billing Investigation Process" sap:VirtualizedContainerService.HintSize="649.6,7119.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Billing Investigation Process" sap:VirtualizedContainerService.HintSize="649.6,7293.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="runtimeRoot" />
         <Variable x:TypeArguments="x:String" Name="executionEnvironment" />
@@ -138,6 +138,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <ui:LogMessage DisplayName="Start Automation" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Orchestra billing investigation started&quot;]" />
+      <ui:LogMessage DisplayName="Log Release Information" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;ORCHESTRA RELEASE | 1.0.3 | Runtime diagnostics enabled&quot;]" />
       <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_18">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[runtimeRoot]</OutArgument>
@@ -193,7 +194,7 @@
         </Assign.Value>
       </Assign>
       <ui:LogMessage DisplayName="Log Execution Configuration" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;EXECUTION CONFIGURATION | Environment: &quot; &amp;&#xA;executionEnvironment &amp;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xA;&quot; | Output: &quot; &amp; outputFolder &amp;&#xA;&quot; | High priority threshold: &quot; &amp;&#xA;highPriorityDays.ToString]" />
-      <ui:LogMessage DisplayName="Log Runtime Diagnostics" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;RUNTIME DIAGNOSTICS&quot; &amp;&#xD;&#xA;&quot; | Machine: &quot; &amp; System.Environment.MachineName &amp;&#xD;&#xA;&quot; | Working directory: &quot; &amp;&#xD;&#xA;System.IO.Directory.GetCurrentDirectory() &amp;&#xD;&#xA;&quot; | Runtime root: &quot; &amp; runtimeRoot &amp;&#xD;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xD;&#xA;&quot; | Output: &quot; &amp; outputFolder]" />
+      <ui:LogMessage DisplayName="Log Runtime Diagnostics" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;RUNTIME DIAGNOSTICS&quot; &amp;&#xA;&quot; | Machine: &quot; &amp; System.Environment.MachineName &amp;&#xA;&quot; | Working directory: &quot; &amp;&#xA;System.IO.Directory.GetCurrentDirectory() &amp;&#xA;&quot; | Runtime root: &quot; &amp; runtimeRoot &amp;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xA;&quot; | Output: &quot; &amp; outputFolder]" />
       <If Condition="[Not System.IO.File.Exists(inputFilePath)]" DisplayName="Validate Input File Exists" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_3">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
