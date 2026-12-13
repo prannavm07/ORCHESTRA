@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Energy Account Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Energy Account Management System</h1>
+        <p>ORCHESTRA - Training Environment</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Account Search</h2>
+
+            <label for="accountInput">Account Number</label>
+
+            <input
+                type="text"
+                id="accountInput"
+                placeholder="Enter Account ID">
+
+            <button id="searchButton" onclick="searchAccount()">
+                Search Account
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Account Details</h2>
+
+            <p>Lookup Status: <span id="lookupStatus">READY</span></p>
+            <p>Account ID: <span id="accountID">-</span></p>
+            <p>Account Status: <span id="accountStatus">-</span></p>
+            <p>Meter Reading: <span id="meterReading">-</span></p>
+            <p>Billing Hold: <span id="billingHold">-</span></p>
+            <p>Account Setup: <span id="accountSetup">-</span></p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

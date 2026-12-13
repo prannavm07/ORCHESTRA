@@ -1,0 +1,33 @@
+
+# UiPath local cache
+.local/
+
+# Generated investigation reports
+Output/*
+
+# Temporary Excel files
+~$*.xlsx
+~$*.xlsm
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.json
+
+# Generated deployment packages
+*.nupkg
