@@ -103,14 +103,15 @@
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1409.2,6793.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1321.2,7316.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Billing Investigation Process" sap:VirtualizedContainerService.HintSize="649.6,6770.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Billing Investigation Process" sap:VirtualizedContainerService.HintSize="649.6,7293.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="runtimeRoot" />
         <Variable x:TypeArguments="x:String" Name="executionEnvironment" />
         <Variable x:TypeArguments="x:Int32" Name="highPriorityDays" />
         <Variable x:TypeArguments="x:String" Name="outputFolder" />
@@ -137,6 +138,18 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <ui:LogMessage DisplayName="Start Automation" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Orchestra billing investigation started&quot;]" />
+      <ui:LogMessage DisplayName="Log Release Information" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;ORCHESTRA RELEASE | 1.0.3 | Runtime diagnostics enabled&quot;]" />
+      <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_18">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[runtimeRoot]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.Combine(
+    System.Environment.GetFolderPath(
+        System.Environment.SpecialFolder.LocalApplicationData),
+    "ORCHESTRA-Runtime")]</InArgument>
+        </Assign.Value>
+      </Assign>
       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="False" DisplayName="Load Automation Configuration" sap:VirtualizedContainerService.HintSize="616,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="LoadConfig.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument>
@@ -155,7 +168,10 @@
           <OutArgument x:TypeArguments="x:String">[inputFilePath]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="x:String">[config("InputFilePath")]</InArgument>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.GetFullPath(
+    System.IO.Path.Combine(
+        runtimeRoot,
+        config("InputFilePath")))]</InArgument>
         </Assign.Value>
       </Assign>
       <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_15">
@@ -163,7 +179,10 @@
           <OutArgument x:TypeArguments="x:String">[outputFolder]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="x:String">[config("OutputFolder")]</InArgument>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.GetFullPath(
+    System.IO.Path.Combine(
+        runtimeRoot,
+        config("OutputFolder")))]</InArgument>
         </Assign.Value>
       </Assign>
       <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_17">
@@ -174,7 +193,8 @@
           <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(config("HighPriorityDays"))]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:LogMessage DisplayName="Log Execution Configuration" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;EXECUTION CONFIGURATION | Environment: &quot; &amp;&#xD;&#xA;executionEnvironment &amp;&#xD;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xD;&#xA;&quot; | Output: &quot; &amp; outputFolder &amp;&#xD;&#xA;&quot; | High priority threshold: &quot; &amp;&#xD;&#xA;highPriorityDays.ToString]" />
+      <ui:LogMessage DisplayName="Log Execution Configuration" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;EXECUTION CONFIGURATION | Environment: &quot; &amp;&#xA;executionEnvironment &amp;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xA;&quot; | Output: &quot; &amp; outputFolder &amp;&#xA;&quot; | High priority threshold: &quot; &amp;&#xA;highPriorityDays.ToString]" />
+      <ui:LogMessage DisplayName="Log Runtime Diagnostics" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;RUNTIME DIAGNOSTICS&quot; &amp;&#xA;&quot; | Machine: &quot; &amp; System.Environment.MachineName &amp;&#xA;&quot; | Working directory: &quot; &amp;&#xA;System.IO.Directory.GetCurrentDirectory() &amp;&#xA;&quot; | Runtime root: &quot; &amp; runtimeRoot &amp;&#xA;&quot; | Input: &quot; &amp; inputFilePath &amp;&#xA;&quot; | Output: &quot; &amp; outputFolder]" />
       <If Condition="[Not System.IO.File.Exists(inputFilePath)]" DisplayName="Validate Input File Exists" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_3">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
@@ -183,7 +203,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.IO.FileNotFoundException(&#xD;&#xA;    &quot;Input file not found: &quot; &amp; inputFilePath)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+            <Throw Exception="[New System.IO.FileNotFoundException(&#xA;    &quot;Input file not found: &quot; &amp; inputFilePath)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -204,7 +224,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.IO.DirectoryNotFoundException(&#xD;&#xA;    &quot;Output folder not found: &quot; &amp; outputFolder)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+            <Throw Exception="[New System.IO.DirectoryNotFoundException(&#xA;    &quot;Output folder not found: &quot; &amp; outputFolder)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
           </Sequence>
         </If.Then>
         <If.Else>

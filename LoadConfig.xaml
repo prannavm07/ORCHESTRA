@@ -43,6 +43,7 @@
       <x:String>UiPath.DataTableUtilities</x:String>
       <x:String>System.Numerics</x:String>
       <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Platform</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -102,16 +103,23 @@
       <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="LoadConfig" sap:VirtualizedContainerService.HintSize="1409.2,5330.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="LoadConfig" sap:VirtualizedContainerService.HintSize="1321.2,6222.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Load Automation Configuration" sap:VirtualizedContainerService.HintSize="649.6,5307.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Load Automation Configuration" sap:VirtualizedContainerService.HintSize="649.6,6199.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="configFilePath" />
+        <Variable x:TypeArguments="x:String" Name="runtimeRoot" />
         <Variable x:TypeArguments="x:String" Name="configValue" />
         <Variable x:TypeArguments="x:String" Name="configKey" />
         <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="config" />
@@ -131,7 +139,51 @@
           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New System.Collections.Generic.Dictionary(Of String, String)]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:ReadRange AddHeaders="True" DataTable="[dtConfig]" DisplayName="Read Configuration Settings" sap:VirtualizedContainerService.HintSize="616,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1" SheetName="Settings" WorkbookPathResource="[LocalResource.FromPath(&quot;Data\\Config.xlsx&quot;)]" />
+      <Assign DisplayName="Resolve Runtime Directory" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[runtimeRoot]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.Combine(
+    System.Environment.GetFolderPath(
+        System.Environment.SpecialFolder.LocalApplicationData),
+    "ORCHESTRA-Runtime")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Resolve Configuration File Path" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[configFilePath]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String" xml:space="preserve">[System.IO.Path.Combine(
+    runtimeRoot,
+    "Data",
+    "Config.xlsx")]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[Not System.IO.File.Exists(configFilePath)]" DisplayName="Validate Runtime Configuration Exists" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_10">
+        <If.Then>
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_23">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Throw Exception="[New System.IO.FileNotFoundException(&#xD;&#xA;    &quot;Runtime configuration file not found: &quot; &amp;&#xD;&#xA;    configFilePath)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_9" />
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_24">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </If.Else>
+      </If>
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;RUNTIME CONFIGURATION | Path: &quot; &amp; configFilePath]" />
+      <ui:ReadRange AddHeaders="True" DataTable="[dtConfig]" DisplayName="Read Configuration Settings" sap:VirtualizedContainerService.HintSize="616,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1" SheetName="Settings" WorkbookPathResource="[LocalResource.FromPath(configFilePath)]" />
       <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtConfig]" DisplayName="Load Configuration Entries" sap:VirtualizedContainerService.HintSize="616,1914.4" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
         <ui:ForEachRow.Body>
           <ActivityAction x:TypeArguments="sd:DataRow">
@@ -176,7 +228,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;Duplicate configuration key: &quot; &amp; configKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                          <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;Duplicate configuration key: &quot; &amp; configKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
                         </Sequence>
                       </If.Then>
                       <If.Else>
@@ -197,7 +249,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;Missing configuration value: &quot; &amp; configKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                          <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;Missing configuration value: &quot; &amp; configKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
                         </Sequence>
                       </If.Then>
                       <If.Else>
@@ -271,7 +323,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;Required configuration key missing: &quot; &amp; requiredKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                    <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;Required configuration key missing: &quot; &amp; requiredKey)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -288,7 +340,7 @@
           </ActivityAction>
         </ui:ForEach.Body>
       </ui:ForEach>
-      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    config(&quot;MaxAttempts&quot;), &quot;^[0-9]{1,2}$&quot;) OrElse&#xD;&#xA;Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &lt; 1 OrElse&#xD;&#xA;Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &gt; 10]" DisplayName="Validate Maximum Attempts" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_5">
+      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xA;    config(&quot;MaxAttempts&quot;), &quot;^[0-9]{1,2}$&quot;) OrElse&#xA;Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &lt; 1 OrElse&#xA;Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &gt; 10]" DisplayName="Validate Maximum Attempts" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_5">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
             <sap:WorkflowViewStateService.ViewState>
@@ -296,7 +348,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;MaxAttempts must be an integer between 1 and 10.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
+            <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;MaxAttempts must be an integer between 1 and 10.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -309,7 +361,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    config(&quot;RetryDelaySeconds&quot;), &quot;^[0-9]{1,2}$&quot;) OrElse&#xD;&#xA;Convert.ToInt32(config(&quot;RetryDelaySeconds&quot;)) &gt; 60]" DisplayName="Validate Retry Delay" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_6">
+      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xA;    config(&quot;RetryDelaySeconds&quot;), &quot;^[0-9]{1,2}$&quot;) OrElse&#xA;Convert.ToInt32(config(&quot;RetryDelaySeconds&quot;)) &gt; 60]" DisplayName="Validate Retry Delay" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_6">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
             <sap:WorkflowViewStateService.ViewState>
@@ -317,7 +369,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;RetryDelaySeconds must be between 0 and 60.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_5" />
+            <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;RetryDelaySeconds must be between 0 and 60.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_5" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -330,7 +382,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xD;&#xA;    config(&quot;HighPriorityDays&quot;), &quot;^[0-9]{1,4}$&quot;) OrElse&#xD;&#xA;Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &lt; 1 OrElse&#xD;&#xA;Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &gt; 3650]" DisplayName="Validate High Priority Threshold" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_7">
+      <If Condition="[Not System.Text.RegularExpressions.Regex.IsMatch(&#xA;    config(&quot;HighPriorityDays&quot;), &quot;^[0-9]{1,4}$&quot;) OrElse&#xA;Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &lt; 1 OrElse&#xA;Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &gt; 3650]" DisplayName="Validate High Priority Threshold" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_7">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
             <sap:WorkflowViewStateService.ViewState>
@@ -338,7 +390,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;HighPriorityDays must be between 1 and 3650.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_6" />
+            <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;HighPriorityDays must be between 1 and 3650.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_6" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -351,7 +403,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <If Condition="[Not Uri.IsWellFormedUriString(&#xD;&#xA;    config(&quot;ApplicationURL&quot;), UriKind.Absolute) OrElse&#xD;&#xA;Not (config(&quot;ApplicationURL&quot;).StartsWith(&#xD;&#xA;    &quot;http://&quot;, StringComparison.OrdinalIgnoreCase) OrElse&#xD;&#xA;config(&quot;ApplicationURL&quot;).StartsWith(&#xD;&#xA;    &quot;https://&quot;, StringComparison.OrdinalIgnoreCase))]" DisplayName="Validate Application URL" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_8">
+      <If Condition="[Not Uri.IsWellFormedUriString(&#xA;    config(&quot;ApplicationURL&quot;), UriKind.Absolute) OrElse&#xA;Not (config(&quot;ApplicationURL&quot;).StartsWith(&#xA;    &quot;http://&quot;, StringComparison.OrdinalIgnoreCase) OrElse&#xA;config(&quot;ApplicationURL&quot;).StartsWith(&#xA;    &quot;https://&quot;, StringComparison.OrdinalIgnoreCase))]" DisplayName="Validate Application URL" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_8">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_15">
             <sap:WorkflowViewStateService.ViewState>
@@ -359,7 +411,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;Invalid application URL.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_7" />
+            <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;Invalid application URL.&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_7" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -372,7 +424,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <If Condition="[Not New String() {&quot;DEV&quot;, &quot;UAT&quot;, &quot;PROD&quot;}.&#xD;&#xA;    Contains(config(&quot;Environment&quot;).ToUpperInvariant())]" DisplayName="Validate Environment" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_9">
+      <If Condition="[Not New String() {&quot;DEV&quot;, &quot;UAT&quot;, &quot;PROD&quot;}.&#xA;    Contains(config(&quot;Environment&quot;).ToUpperInvariant())]" DisplayName="Validate Environment" sap:VirtualizedContainerService.HintSize="616,368.8" sap2010:WorkflowViewState.IdRef="If_9">
         <If.Then>
           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_16">
             <sap:WorkflowViewStateService.ViewState>
@@ -380,7 +432,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Throw Exception="[New System.InvalidOperationException(&#xD;&#xA;    &quot;Invalid execution environment: &quot; &amp;&#xD;&#xA;    config(&quot;Environment&quot;))]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_8" />
+            <Throw Exception="[New System.InvalidOperationException(&#xA;    &quot;Invalid execution environment: &quot; &amp;&#xA;    config(&quot;Environment&quot;))]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_8" />
           </Sequence>
         </If.Then>
         <If.Else>
@@ -401,7 +453,7 @@
           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[config]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;CONFIGURATION LOADED SUCCESSFULLY | Total settings: &quot; &amp;&#xD;&#xA;config.Count.ToString]" />
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;CONFIGURATION LOADED SUCCESSFULLY | Total settings: &quot; &amp;&#xA;config.Count.ToString]" />
     </Sequence>
   </Sequence>
 </Activity>
