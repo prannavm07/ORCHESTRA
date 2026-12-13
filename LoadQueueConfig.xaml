@@ -1,0 +1,128 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LoadQueueConfig" VisualBasic.Settings="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<x:Members><x:Property Name="out_Config" Type="OutArgument(scg:Dictionary(x:String, x:String))" /></x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Platform</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="LoadQueueConfig"><Sequence.Variables><Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="config" /><Variable x:TypeArguments="x:Boolean" Name="enabled" /><Variable x:TypeArguments="x:String" Name="queueName" /><Variable x:TypeArguments="x:Int32" Name="assetNumber" /></Sequence.Variables><ui:InvokeWorkflowFile ContinueOnError="False" DisplayName="Invoke LoadConfig.xaml" UnSafe="False" WorkflowFileName="LoadConfig.xaml"><ui:InvokeWorkflowFile.Arguments><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="out_Config">[config]</OutArgument></ui:InvokeWorkflowFile.Arguments></ui:InvokeWorkflowFile>
+<Assign DisplayName="Assign config(&quot;QueueName&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;QueueName&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(config.ContainsKey(&quot;QueueName&quot;), config(&quot;QueueName&quot;), &quot;ORCHESTRA_Billing_Queue&quot;)]</InArgument></Assign.Value></Assign>
+<Assign DisplayName="Assign config(&quot;EnableProcessing&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;EnableProcessing&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[If(config.ContainsKey(&quot;EnableProcessing&quot;), config(&quot;EnableProcessing&quot;), &quot;True&quot;)]</InArgument></Assign.Value></Assign>
+<If Condition="[config.ContainsKey(&quot;UseOrchestratorAssets&quot;) AndAlso Boolean.Parse(config(&quot;UseOrchestratorAssets&quot;))]"><If.Then><Sequence DisplayName="Then"><ui:GetRobotAsset AssetName="ORCHESTRA_EnableProcessing" DisplayName="Get ORCHESTRA_EnableProcessing"><ui:GetRobotAsset.Value><OutArgument x:TypeArguments="x:Boolean">[enabled]</OutArgument></ui:GetRobotAsset.Value></ui:GetRobotAsset>
+<Assign DisplayName="Assign config(&quot;EnableProcessing&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;EnableProcessing&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[enabled.ToString()]</InArgument></Assign.Value></Assign>
+<ui:GetRobotAsset AssetName="ORCHESTRA_QueueName" DisplayName="Get ORCHESTRA_QueueName"><ui:GetRobotAsset.Value><OutArgument x:TypeArguments="x:String">[queueName]</OutArgument></ui:GetRobotAsset.Value></ui:GetRobotAsset>
+<Assign DisplayName="Assign config(&quot;QueueName&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;QueueName&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[queueName]</InArgument></Assign.Value></Assign>
+<ui:GetRobotAsset AssetName="ORCHESTRA_MaxAttempts" DisplayName="Get ORCHESTRA_MaxAttempts"><ui:GetRobotAsset.Value><OutArgument x:TypeArguments="x:Int32">[assetNumber]</OutArgument></ui:GetRobotAsset.Value></ui:GetRobotAsset>
+<Assign DisplayName="Assign config(&quot;MaxAttempts&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;MaxAttempts&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[assetNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)]</InArgument></Assign.Value></Assign>
+<ui:GetRobotAsset AssetName="ORCHESTRA_RetryDelaySeconds" DisplayName="Get ORCHESTRA_RetryDelaySeconds"><ui:GetRobotAsset.Value><OutArgument x:TypeArguments="x:Int32">[assetNumber]</OutArgument></ui:GetRobotAsset.Value></ui:GetRobotAsset>
+<Assign DisplayName="Assign config(&quot;RetryDelaySeconds&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;RetryDelaySeconds&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[assetNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)]</InArgument></Assign.Value></Assign>
+<ui:GetRobotAsset AssetName="ORCHESTRA_HighPriorityDays" DisplayName="Get ORCHESTRA_HighPriorityDays"><ui:GetRobotAsset.Value><OutArgument x:TypeArguments="x:Int32">[assetNumber]</OutArgument></ui:GetRobotAsset.Value></ui:GetRobotAsset>
+<Assign DisplayName="Assign config(&quot;HighPriorityDays&quot;)"><Assign.To><OutArgument x:TypeArguments="x:String">[config(&quot;HighPriorityDays&quot;)]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:String">[assetNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)]</InArgument></Assign.Value></Assign>
+<ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;QUEUE CONFIG | Source: Orchestrator assets&quot;]" /></Sequence></If.Then><If.Else><Sequence DisplayName="Else"><ui:LogMessage DisplayName="Log operational event" Level="Info" Message="[&quot;QUEUE CONFIG | Source: local workbook/defaults&quot;]" /></Sequence></If.Else></If>
+<If Condition="[String.IsNullOrWhiteSpace(config(&quot;QueueName&quot;))]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;QueueName is required.&quot;)]" /></Sequence></If.Then></If>
+<If Condition="[Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &lt; 1 OrElse Convert.ToInt32(config(&quot;MaxAttempts&quot;)) &gt; 10]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;MaxAttempts must be 1-10.&quot;)]" /></Sequence></If.Then></If>
+<If Condition="[Convert.ToInt32(config(&quot;RetryDelaySeconds&quot;)) &lt; 0 OrElse Convert.ToInt32(config(&quot;RetryDelaySeconds&quot;)) &gt; 60]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;RetryDelaySeconds must be 0-60.&quot;)]" /></Sequence></If.Then></If>
+<If Condition="[Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &lt; 1 OrElse Convert.ToInt32(config(&quot;HighPriorityDays&quot;)) &gt; 3650]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;HighPriorityDays must be 1-3650.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign enabled"><Assign.To><OutArgument x:TypeArguments="x:Boolean">[enabled]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="x:Boolean">[Boolean.Parse(config(&quot;EnableProcessing&quot;))]</InArgument></Assign.Value></Assign>
+<If Condition="[Not String.Equals(config(&quot;ApplicationURL&quot;).TrimEnd(&quot;/&quot;c), &quot;http://127.0.0.1:8765&quot;, StringComparison.OrdinalIgnoreCase)]"><If.Then><Sequence DisplayName="Then"><Throw Exception="[New System.InvalidOperationException(&quot;This demo uses the fixed local portal URL.&quot;)]" /></Sequence></If.Then></If>
+<Assign DisplayName="Assign out_Config"><Assign.To><OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_Config]</OutArgument></Assign.To><Assign.Value><InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[config]</InArgument></Assign.Value></Assign></Sequence>
+</Activity>

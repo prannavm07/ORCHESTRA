@@ -5,6 +5,16 @@
       "filePath": "Main.xaml",
       "uniqueId": "514c7090-d762-434f-8a3c-158265192ac5",
       "type": "process"
+    },
+    {
+      "filePath": "Dispatcher.xaml",
+      "uniqueId": "9c7b0afa-34c1-43ef-a4e9-7e3123c02001",
+      "type": "process"
+    },
+    {
+      "filePath": "Performer.xaml",
+      "uniqueId": "9c7b0afa-34c1-43ef-a4e9-7e3123c02002",
+      "type": "process"
     }
   ]
 }
