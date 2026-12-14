@@ -232,4 +232,4 @@ The repository implements queue processing, optional asset-backed configuration,
 
 ## Disclaimer
 
-This is an independent educational and portfolio project using fictional account records and a simulated application. It is not an EDF product, is not connected to EDF or any other organisation's production systems, and does not process real customer information.
+This is an independent educational and portfolio project using fictional account records and a simulated application. It is not a commercial product, is not connected to any organisation's production systems, and does not process real customer information.
